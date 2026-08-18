@@ -67,3 +67,8 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
+
+/* Anchored sections must clear the sticky header (docs/02 §7.1) */
+[id] {
+  scroll-margin-top: calc(var(--spacing-header) + 1rem);
+}

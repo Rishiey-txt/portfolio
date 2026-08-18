@@ -15,3 +15,6 @@ test-results
 # Local-only — spec docs and static assets
 /docs
 /public
+
+# Editor/agent tooling
+/.claude
