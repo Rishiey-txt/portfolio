@@ -15,7 +15,6 @@ coverage
 # Editor/agent tooling
 /.claude
 
-# Source assets kept outside the build
-/IMG_*.png
-/Maharishi_M_SDE1_Resume_v3.pdf
+# Original source assets — derived versions live in public/
+/assets
 *.tsbuildinfo

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { DUR, EASE_CSS } from "@/lib/motion";
+import { DUR } from "@/lib/motion";
 
 /**
  * All page-level motion in one client island: scroll reveals, metric count-up,
@@ -99,7 +99,6 @@ export function Effects() {
       cleanups.push(() => card.removeEventListener("pointermove", move));
     });
 
-    void EASE_CSS;
     return () => cleanups.forEach((fn) => fn());
   }, [pathname]);
 
