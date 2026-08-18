@@ -38,14 +38,13 @@ export function Hero() {
         <a href="#work" className={btnPrimary}>
           View Work →
         </a>
-        <a href={profile.resumeUrl} className={btnSecondary}>
-          Résumé ↓
-        </a>
+        {/* Résumé button removed: public/ is not committed, so the PDF is not
+            deployed. Restore once the résumé is hosted (see profile.resumeUrl). */}
         <a
           href={profile.socials.find((s) => s.platform === "github")?.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={btnGhost}
+          className={btnSecondary}
         >
           GitHub ↗
         </a>

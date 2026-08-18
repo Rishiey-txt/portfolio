@@ -11,3 +11,7 @@ next-env.d.ts
 coverage
 playwright-report
 test-results
+
+# Local-only — spec docs and static assets
+/docs
+/public

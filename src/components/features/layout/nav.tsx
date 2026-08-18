@@ -4,7 +4,6 @@ import { ThemeToggle } from "./theme-toggle";
 const links = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
-  { label: "Résumé", href: "/resume/Maharishi_M_SDE1_Resume.pdf" },
   { label: "Contact", href: "/#contact" },
 ];
 
