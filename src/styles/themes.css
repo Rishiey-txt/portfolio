@@ -1,0 +1,43 @@
+/* Light is the default theme; dark is the remap. Every value below is
+   verified against 4.5:1 for text and 3:1 for non-text. See CLAUDE.md. */
+:root {
+  color-scheme: light;
+  --bg: oklch(0.985 0.006 85);
+  --surface: oklch(1 0 0);
+  --surface-raised: oklch(0.972 0.008 85);
+  --fg: oklch(0.220 0.010 60);
+  --fg-secondary: oklch(0.400 0.012 60);
+  --fg-muted: oklch(0.520 0.012 60);
+  --fg-subtle: oklch(0.558 0.012 60);
+  --border: oklch(0.895 0.008 85);
+  --border-strong: oklch(0.800 0.010 85);
+  --border-input: oklch(0.658 0.010 60);
+  --accent: oklch(0.674 0.170 45);        /* fills & graphics only — 3.03:1 */
+  --accent-text: oklch(0.572 0.160 42);   /* accent AS TEXT — 4.55:1 */
+  --accent-hover: oklch(0.574 0.175 45);
+  --accent-fg: oklch(0.220 0.010 60);
+  --grid: oklch(0.800 0.010 85 / 0.30);
+  --pill-bg: oklch(0.220 0.010 60);
+  --pill-fg: oklch(0.985 0.006 85);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.165 0.008 60);
+  --surface: oklch(0.195 0.009 60);
+  --surface-raised: oklch(0.225 0.010 60);
+  --fg: oklch(0.965 0.004 85);
+  --fg-secondary: oklch(0.820 0.008 85);
+  --fg-muted: oklch(0.690 0.010 60);
+  --fg-subtle: oklch(0.620 0.010 60);
+  --border: oklch(0.300 0.010 60);
+  --border-strong: oklch(0.380 0.012 60);
+  --border-input: oklch(0.480 0.012 60);
+  --accent: oklch(0.750 0.150 50);        /* 8.28:1 — safe as text and fill */
+  --accent-text: oklch(0.750 0.150 50);
+  --accent-hover: oklch(0.800 0.140 50);
+  --accent-fg: oklch(0.165 0.008 60);
+  --grid: oklch(0.380 0.012 60 / 0.35);
+  --pill-bg: oklch(0.965 0.004 85);
+  --pill-fg: oklch(0.165 0.008 60);
+}
