@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { caseStudies, getProject } from "@/content/projects";
 import { Icon } from "@/components/ui/icon";
 import { CaseNav } from "./case-nav";
+import { BudgetBar } from "./budget-bar";
 import "./case-study.css";
 
 export function generateStaticParams() {
@@ -89,23 +90,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                         </div>
                       ))}
                     </div>
-                    <div className="budget">
-                      <h3>Frame time against budget</h3>
-                      <p className="cap">A 20 Hz loop allows 50 ms per frame. Mean processing took 7.9 ms.</p>
-                      <div className="track">
-                        <div className="fill" />
-                        <div className="tick" />
-                      </div>
-                      <div className="axis mono">
-                        <span>0 ms</span>
-                        <span>50 ms — budget</span>
-                      </div>
-                      <div className="legend mono">
-                        <span><i className="swatch" />mean <b>7.9 ms</b></span>
-                        <span>headroom <b>42.1 ms</b></span>
-                        <span>utilisation <b>15.8%</b></span>
-                      </div>
-                    </div>
+                    {project.budget ? <BudgetBar budget={project.budget} /> : null}
                   </>
                 ) : null}
 

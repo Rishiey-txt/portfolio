@@ -18,6 +18,7 @@ const MenuIcon = () => (
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const transitioning = useRef(false);
   const menuRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export function Header() {
   }, [open]);
 
   function toggleTheme() {
+    if (transitioning.current) return;
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const apply = () => {
@@ -70,7 +72,10 @@ export function Header() {
     const x = r ? r.left + r.width / 2 : innerWidth / 2;
     const y = r ? r.top + r.height / 2 : 0;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(apply).ready.then(() => {
+    transitioning.current = true;
+    const vt = document.startViewTransition(apply);
+    vt.finished.finally(() => (transitioning.current = false));
+    vt.ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
         { duration: 560, easing: "cubic-bezier(0.16, 1, 0.30, 1)", pseudoElement: "::view-transition-new(root)" },

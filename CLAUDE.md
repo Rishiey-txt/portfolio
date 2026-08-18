@@ -6,9 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **The site is built and committed** (`3e29398`). Next.js 15 App Router + React 19 + Tailwind v4, TypeScript strict. `pnpm dev` (or the `portfolio-dev` preview config) runs it; `pnpm build` and `pnpm typecheck` both pass clean.
 
-Routes: `/` (hero · about · projects · stack · experience · contact) and `/projects/[slug]`, statically generated from `generateStaticParams` — currently only `advanced-lane-follower`, since it is the one project with `sections`.
+Routes: `/` (hero · about · projects · stack · experience · contact) and `/projects/[slug]` — **all four case studies** are statically generated from `generateStaticParams`, which returns every project carrying a `sections` array.
 
-**Never run `pnpm build` while `next dev` is running.** They share `.next`, and the production build deletes the dev manifests out from under the running server, which then serves blank pages with `ENOENT ... build-manifest.json`. Stop the dev server first, or the fix is `rm -rf .next` and restart.
+The case-study route is fully generic. Adding a fifth project with a writeup is a `content/projects.ts` change and nothing else: the card, the static route, the TOC, the stat tiles and the budget bar all follow from the data. The `budget` field is optional and drives the measured-against-budget bar (only the lane follower has one); `metrics` drives the stat tiles (lane follower and AURA).
+
+**Case-study prose is seeded only from documented facts** — the résumé, `docs/`, and the owner's own words. Every section that needs the owner's knowledge carries a `todo` string that renders as a visible dashed "NEEDS YOUR INPUT" panel. There are 24 of them (6 per project). **Never replace a `todo` with invented narrative**: plausible-sounding detail about hardware, model choices or benchmark methodology is exactly the kind of thing an interviewer will probe, and the site's credibility rests on its numbers being real. Two projects (rover, call-center) have no measured figures at all — their `outcome` todos say so plainly, which is honest and also the strongest nudge to go measure something.
+
+**Never run `pnpm build` (or `rm -rf .next`) while `next dev` is running.** They share `.next`, and the production build deletes the dev manifests out from under the running server, which then serves blank pages with `ENOENT ... build-manifest.json`. Stop the dev server first, or the fix is `rm -rf .next` and restart.
 
 What exists locally (all gitignored — never commit these paths):
 - `docs/` — a complete, approved 14-document technical specification for the site. **This is the authoritative source of truth for every decision below.** Read `docs/README.md` first; it defines the reading order.
