@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   LAYER 1 — PRIMITIVES  (see docs/02_ui_ux_design_system.md §2.4)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-n-0:    oklch(1.000 0     0);
+  --color-n-25:   oklch(0.988 0.002 250);
+  --color-n-50:   oklch(0.976 0.004 250);
+  --color-n-100:  oklch(0.946 0.006 250);
+  --color-n-200:  oklch(0.898 0.008 250);
+  --color-n-300:  oklch(0.822 0.010 250);
+  --color-n-400:  oklch(0.700 0.014 250);
+  --color-n-500:  oklch(0.596 0.018 250);
+  --color-n-600:  oklch(0.500 0.020 250);
+  --color-n-700:  oklch(0.396 0.020 250);
+  --color-n-800:  oklch(0.310 0.018 250);
+  --color-n-850:  oklch(0.256 0.016 250);
+  --color-n-900:  oklch(0.212 0.016 250);
+  --color-n-925:  oklch(0.182 0.015 250);
+  --color-n-950:  oklch(0.160 0.014 250);
+  --color-n-975:  oklch(0.138 0.012 250);
+
+  --color-a-400:  oklch(0.780 0.132 195);
+  --color-a-500:  oklch(0.740 0.150 195);
+  --color-a-700:  oklch(0.520 0.130 195);
+  --color-a-800:  oklch(0.420 0.106 195);
+
+  --color-w-400:  oklch(0.800 0.140 75);
+  --color-w-700:  oklch(0.560 0.130 75);
+
+  --color-err-400: oklch(0.720 0.170 25);
+  --color-err-700: oklch(0.520 0.180 25);
+
+  /* Fonts */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale — fluid */
+  --text-2xs:   0.6875rem;
+  --text-xs:    0.75rem;
+  --text-sm:    0.8125rem;
+  --text-base:  clamp(0.9375rem, 0.90rem + 0.19vw, 1rem);
+  --text-md:    clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg:    clamp(1.125rem, 1.05rem + 0.38vw, 1.375rem);
+  --text-xl:    clamp(1.375rem, 1.24rem + 0.66vw, 1.75rem);
+  --text-2xl:   clamp(1.75rem, 1.53rem + 1.09vw, 2.25rem);
+  --text-3xl:   clamp(2.25rem, 1.86rem + 1.95vw, 3rem);
+  --text-4xl:   clamp(2.75rem, 1.98rem + 3.83vw, 4.5rem);
+  --text-5xl:   clamp(3.25rem, 2.2rem + 5.2vw, 6rem);
+  --text-metric:clamp(2rem, 1.57rem + 2.14vw, 3.25rem);
+
+  --tracking-display: -0.032em;
+  --tracking-tight:   -0.021em;
+  --tracking-snug:    -0.011em;
+  --tracking-wide:     0.045em;
+  --tracking-caps:     0.09em;
+
+  /* Space */
+  --spacing-px: 1px;
+  --spacing-header: 3.75rem;
+
+  /* Layout */
+  --layout-max: 70rem;
+  --layout-wide: 82.5rem;
+  --layout-prose: 42rem;
+
+  /* Radii — small, instrument-panel */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --dur-instant: 80ms;
+  --dur-fast:    140ms;
+  --dur-base:    200ms;
+  --dur-slow:    320ms;
+  --dur-slower:  480ms;
+  --dur-count:   1100ms;
+  --ease-out:    cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-in:     cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LAYER 2 — SEMANTIC · DARK (default)
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  --color-bg:             var(--color-n-975);
+  --color-surface:        var(--color-n-950);
+  --color-surface-raised: var(--color-n-925);
+  --color-surface-sunken: oklch(0.122 0.012 250);
+
+  --color-fg:            var(--color-n-50);
+  --color-fg-secondary:  var(--color-n-300);
+  --color-fg-muted:      var(--color-n-400);
+  --color-fg-subtle:     var(--color-n-500);
+
+  --color-border:        oklch(0.288 0.014 250);
+  --color-border-strong: oklch(0.372 0.016 250);
+  --color-border-accent: oklch(0.500 0.090 195);
+
+  --color-accent:        var(--color-a-500);
+  --color-accent-hover:  var(--color-a-400);
+  --color-accent-fg:     var(--color-n-975);
+  --color-accent-subtle: oklch(0.300 0.056 195 / 0.28);
+  --color-accent-warm:   var(--color-w-400);
+
+  --color-focus: var(--color-a-400);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+
+  --color-err: var(--color-err-400);
+
+  --color-grid-0: oklch(0.212 0.010 250);
+  --color-grid-1: oklch(0.320 0.060 195);
+  --color-grid-2: oklch(0.450 0.098 195);
+  --color-grid-3: oklch(0.600 0.130 195);
+  --color-grid-4: oklch(0.760 0.152 195);
+
+  --shadow-overlay:
+     0 0 0 1px oklch(0 0 0 / 0.06),
+     0 8px 16px -6px oklch(0 0 0 / 0.30),
+     0 24px 48px -12px oklch(0 0 0 / 0.40);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LAYER 2 — SEMANTIC · LIGHT
+   ───────────────────────────────────────────────────────────── */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg:             var(--color-n-25);
+  --color-surface:        var(--color-n-0);
+  --color-surface-raised: var(--color-n-0);
+  --color-surface-sunken: var(--color-n-50);
+
+  --color-fg:            oklch(0.235 0.018 250);
+  --color-fg-secondary:  oklch(0.400 0.018 250);
+  --color-fg-muted:      oklch(0.500 0.018 250);
+  --color-fg-subtle:     oklch(0.560 0.016 250);
+
+  --color-border:        oklch(0.900 0.006 250);
+  --color-border-strong: oklch(0.836 0.008 250);
+  --color-border-accent: oklch(0.780 0.070 195);
+
+  --color-accent:        var(--color-a-700);
+  --color-accent-hover:  var(--color-a-800);
+  --color-accent-fg:     var(--color-n-0);
+  --color-accent-subtle: oklch(0.900 0.048 195 / 0.55);
+  --color-accent-warm:   var(--color-w-700);
+
+  --color-focus: var(--color-a-700);
+
+  --color-err: var(--color-err-700);
+
+  --color-grid-0: oklch(0.930 0.004 250);
+  --color-grid-1: oklch(0.860 0.060 195);
+  --color-grid-2: oklch(0.760 0.100 195);
+  --color-grid-3: oklch(0.640 0.128 195);
+  --color-grid-4: oklch(0.520 0.130 195);
+}

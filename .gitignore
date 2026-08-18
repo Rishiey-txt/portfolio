@@ -1,0 +1,13 @@
+node_modules
+.next
+.velite
+out
+.env.local
+.env*.local
+.DS_Store
+*.pem
+.vercel
+next-env.d.ts
+coverage
+playwright-report
+test-results
