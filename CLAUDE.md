@@ -4,13 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The repo is **empty by design** — `git ls-files` returns only `.gitignore`. The last commit ("Reset repository to empty") wiped an earlier Next.js scaffold. There is no `package.json`, no `src/`, no `content/` yet.
+**The site is built and committed** (`3e29398`). Next.js 15 App Router + React 19 + Tailwind v4, TypeScript strict. `pnpm dev` (or the `portfolio-dev` preview config) runs it; `pnpm build` and `pnpm typecheck` both pass clean.
+
+Routes: `/` (hero · about · projects · stack · experience · contact) and `/projects/[slug]`, statically generated from `generateStaticParams` — currently only `advanced-lane-follower`, since it is the one project with `sections`.
+
+**Never run `pnpm build` while `next dev` is running.** They share `.next`, and the production build deletes the dev manifests out from under the running server, which then serves blank pages with `ENOENT ... build-manifest.json`. Stop the dev server first, or the fix is `rm -rf .next` and restart.
 
 What exists locally (all gitignored — never commit these paths):
 - `docs/` — a complete, approved 14-document technical specification for the site. **This is the authoritative source of truth for every decision below.** Read `docs/README.md` first; it defines the reading order.
 - `.claude/launch.json` — dev-server config (`portfolio-dev` → `pnpm dev`, port 3000). Use the preview tools with `{name: "portfolio-dev"}`, never `pnpm dev` via Bash.
 
-Because nothing is built yet, most work in this repo is **implementing the spec**, not modifying existing code. When a task is ambiguous, the spec answers it — cite the doc section rather than inventing a convention.
+The spec in `docs/` remains the reference for anything not yet built (contact API, GitHub stats panel, ⌘K palette, tests, CI). Where this file records an explicit decision, **this file wins** — the owner overrode several spec defaults during the build.
+
+**Deliberate deviations from the spec, all recorded below:** content lives in typed TS modules under `content/` rather than MDX + Velite (the case-study prose does not exist yet, so a compile step would buy nothing today; Velite can be added without touching components); no contact/GitHub/vitals API routes (they need secrets and are Phase 2); no test suite yet.
 
 `docs/BUILD_PROMPT.md` is a condensed paste-into-a-generator prompt, not the spec. Where it disagrees with docs 01–14 (it mentions Lenis/GSAP and TS-only content; the spec uses Motion + MDX/Velite), **docs 01–14 win**.
 
@@ -20,21 +26,21 @@ Because nothing is built yet, most work in this repo is **implementing the spec*
 
 ## Commands
 
-The planned `package.json` scripts are specified verbatim in `docs/06_project_structure.md` §8. Key ones:
-
 ```bash
-pnpm dev            # velite --watch & next dev --turbo
-pnpm build          # velite && next build
-pnpm typecheck      # tsc --noEmit
-pnpm lint           # eslint . && stylelint 'src/**/*.css'
-pnpm test           # vitest run
-pnpm test:e2e       # playwright test  (runs against BASE_URL, a deployed preview)
-pnpm check:contrast # asserts every token pair clears 4.5:1
-pnpm check:size     # size-limit — bundle budgets
-pnpm verify         # typecheck + lint + test + check:contrast + build + check:size
+pnpm dev        # next dev --turbopack, port 3000
+pnpm build      # production build (stop the dev server first)
+pnpm typecheck  # tsc --noEmit
+pnpm lint       # next lint
+pnpm verify     # typecheck + lint + build
 ```
 
-`pnpm verify` is the one command that reproduces the CI gate locally — run it before claiming work is done.
+`docs/06` §8 lists further scripts (vitest, playwright, size-limit, check:contrast) for tooling not yet installed.
+
+## Bundle budget
+
+`/` is **112 kB** first-load JS, of which 102 kB is the shared React 19 + router baseline; the page itself is 6.6 kB. That is over the spec's 80 kB target — the gap is framework baseline, not page code.
+
+**The trap that caused it:** `src/lib/icons.ts` imports all of `simple-icons` (~2 MB). A single `"use client"` component importing anything from that module pulls the whole brand set into the browser bundle — first-load JS went to **2.26 MB** exactly this way. Generic glyphs therefore live in `src/lib/glyphs.ts`, which has no `simple-icons` import; **client components must import glyphs from `@/lib/glyphs`, never `@/lib/icons`.** Re-check `pnpm build` output after any new client component.
 
 Single test:
 ```bash
