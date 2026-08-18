@@ -154,6 +154,12 @@ Sections a reader must write are marked with a `.need` block ("NEEDS YOUR INPUT"
 
 Home cards use a **hybrid link**: the title is an `<a>` to the case study with a stretched `::after` making the whole card clickable, and a separate GitHub icon button sits top-right at a higher `z-index` for the repo. This resolves the earlier all-or-nothing choice between writeup and repo.
 
+## Two bugs that will recur — read before touching layout or motion
+
+**1. `Effects` must re-run on route change.** It lives in the root layout, so it does *not* remount on client-side navigation. Its `useEffect` has `[pathname]` as its dependency for exactly this reason: without it, the IntersectionObservers stay bound to the previous route's DOM, and every `.rv` element on the newly-rendered page is left stuck at `opacity: 0`. The user hit this returning from a case study — the whole page appeared blank except the hero and contact, which are the only sections without `.rv`. Same applies to the card spotlight and magnetic CTA listeners. **Never change that dependency array to `[]`.**
+
+**2. Grid tracks need `minmax(0, …)`, never a bare `1fr`.** A `1fr` track carries an implicit `min-width: auto`, so a wide child (the stats grid, a long unbreakable token) pushes the track past its container and the page scrolls horizontally. This shipped in the case-study mobile override and caused overflow at 768px. Every track in `globals.css` and `case-study.css` is now `minmax(0, …)`; keep it that way.
+
 ## Effects
 
 Deliberately chosen to be *the owner's*, not generic motion:
@@ -172,7 +178,9 @@ Breakpoints: **900px** (nav links → mobile sheet, project grid → 1 column, f
 
 **Mobile sheet** (`#sheet`): full-screen panel, 75px tap targets, staggered entry. Wired for `aria-expanded`/`aria-controls`, Escape to close, Tab cycling between the trigger and the links, `body.locked` scroll lock, focus moved to the first link on open and returned to the trigger on close, and auto-close when crossing back above 901px. Before this existed there was **no navigation at all** below 900px.
 
-Verified with no horizontal scroll and no sub-24px tap targets at 320, 375, 768, and 945px. The 320px case was a real failure twice: first the email, then the `Connect` pill overflowing the header — re-check it after any header or hero change, since it is the width the spec commits to.
+Verified on the running site with no horizontal scroll and no sub-24px tap targets at 320, 375, 768, and 945px, on both the home page and a case study.
+
+On the case study, `.rail` gets `order: -1` below 900px — DOM order places it after the article, which would otherwise bury the table of contents at the bottom of the page. Its stack list and repo button are hidden there, since both already appear in the masthead and the card. The 320px case was a real failure twice: first the email, then the `Connect` pill overflowing the header — re-check it after any header or hero change, since it is the width the spec commits to.
 
 ## Theme transition
 

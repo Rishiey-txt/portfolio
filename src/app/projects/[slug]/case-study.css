@@ -54,8 +54,12 @@ article p { margin: 0 0 16px; color: var(--fg-secondary); line-height: 1.75; max
 .repo .sglyph { width: 16px; height: 16px; }
 
 @media (max-width: 900px) {
-  .cols { grid-template-columns: 1fr; gap: 0; }
-  .rail { position: static; margin-bottom: 40px; }
+  /* minmax(0,..) is required: a bare 1fr track has min-width:auto and a wide
+     child (stats grid, long token) pushes it past the container. */
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* DOM order puts the rail after the article; on one column it must lead. */
+  .rail { position: static; order: -1; margin-bottom: 40px; }
+  .rail .rstack, .rail .repo { display: none; }
   .toc { display: flex; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--border); }
   .toc a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: 8px 14px 8px 0; }
   .toc a[aria-current="true"] { border-bottom-color: var(--accent); }

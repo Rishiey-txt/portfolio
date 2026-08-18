@@ -127,7 +127,7 @@ h1 .word:nth-of-type(2) > span { animation-delay: 55ms; }
 .facts dd { margin: 0; font-size: 0.92rem; color: var(--fg-secondary); line-height: 1.55; }
 
 /* ── Project cards ── */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .card {
   position: relative; display: flex; flex-direction: column; background: var(--surface);
   border: 1px solid var(--border); border-radius: 6px; padding: 26px; --mx: 50%; --my: 50%;
@@ -140,7 +140,7 @@ h1 .word:nth-of-type(2) > span { animation-delay: 55ms; }
 }
 .card:hover::before { opacity: 1; }
 .card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
-.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; padding: 32px; }
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; padding: 32px; }
 .card.featured > div:first-child { display: flex; flex-direction: column; }
 .card h3 { margin: 0 0 10px; padding-right: 30px; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--fg); }
 .card.featured h3 { padding-right: 0; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); }
@@ -270,17 +270,17 @@ footer {
 @media (max-width: 900px) {
   .navlinks { display: none; }
   .icon-btn.menu-btn { display: grid; }
-  .grid, .card.featured { grid-template-columns: 1fr; }
+  .grid, .card.featured { grid-template-columns: minmax(0, 1fr); }
   .metrics { border-left: 0; border-top: 1px solid var(--border); padding: 22px 0 0; }
-  .about { grid-template-columns: 1fr; gap: 34px; }
-  .facts { border-left: 0; border-top: 1px solid var(--border); padding: 26px 0 0; grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .facts { border-left: 0; border-top: 1px solid var(--border); padding: 26px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .brand { font-size: 1.15rem; }
   .actions { gap: 8px; }
   .icon-btn { width: 36px; height: 36px; }
   .navbar .pill-primary { display: none; }
-  .facts { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
   .tip { max-width: min(66vw, 200px); white-space: normal; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { DUR, EASE_CSS } from "@/lib/motion";
 
@@ -7,8 +8,15 @@ import { DUR, EASE_CSS } from "@/lib/motion";
  * All page-level motion in one client island: scroll reveals, metric count-up,
  * magnetic CTAs and the card spotlight. Adds `.js` to <html> so the hidden
  * reveal state only applies when JS can remove it again.
+ *
+ * This lives in the root layout, so it does NOT remount on client-side
+ * navigation. Without re-running on `pathname`, the observers stay bound to the
+ * previous route's DOM and every `.rv` element on the new page is left stuck at
+ * opacity 0 — which is exactly what happened returning from a case study.
  */
 export function Effects() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("js");
@@ -93,7 +101,7 @@ export function Effects() {
 
     void EASE_CSS;
     return () => cleanups.forEach((fn) => fn());
-  }, []);
+  }, [pathname]);
 
   return null;
 }
