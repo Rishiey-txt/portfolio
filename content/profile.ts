@@ -1,5 +1,5 @@
 export interface Social {
-  platform: "github" | "linkedin" | "instagram" | "x";
+  platform: "github" | "linkedin" | "x";
   label: string;
   url: string;
 }
@@ -33,7 +33,6 @@ export const profile = {
   socials: [
     { platform: "github", label: "GitHub", url: "https://github.com/Rishiey-txt" },
     { platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/maharishi2006" },
-    { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/rishiii07_/" },
     { platform: "x", label: "X", url: "https://x.com/Rishiiiey" },
   ] satisfies Social[],
 } as const;
