@@ -31,9 +31,3 @@ export const timeline: TimelineEntry[] = [
     org: "Sri Sairam Engineering College, Chennai",
   },
 ];
-
-export const certifications = [
-  "LeetCode 50 Days Badge (2025)",
-  "CrewAI Certification — multi-agent systems",
-  "Internshala Web Development Certified Training",
-];
