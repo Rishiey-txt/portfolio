@@ -13,7 +13,7 @@ export const profile = {
     "CS undergraduate building real-time computer-vision and robotics pipelines, " +
     "AI systems, and the REST APIs behind them — in Python, C++ and JavaScript.",
   location: "Chennai, India",
-  email: "maharishi6002@gmail.com",
+  email: "maharishi.off@gmail.com",
   resumeUrl: "/resume/Maharishi_M_SDE1_Resume.pdf",
   avatarUrl: "/images/avatar.jpg",
   about: {
