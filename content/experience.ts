@@ -10,7 +10,7 @@ export interface TimelineEntry {
 export const timeline: TimelineEntry[] = [
   {
     when: "Aug 2025 — Present",
-    role: "Software Subsystem Member",
+    role: "Software Subsystem Lead",
     org: "Ad Astra Rover Team · Sri Sairam Techno Incubation Center",
     orgLogo: "/images/adastra-logo.png",
     current: true,

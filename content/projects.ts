@@ -121,7 +121,7 @@ export const projects: Project[] = [
     summary: "YOLO detection wired into the ROS 2 Humble nav stack for the Ad Astra Rover Team.",
     stack: ["ROS 2 Humble", "Python", "YOLO", "OpenCV", "Label Studio", "Google Colab"],
     repo: "https://github.com/Rishiey-txt/rover_vision",
-    role: "Software Subsystem Member — perception and integration",
+    role: "Software Subsystem Lead — perception and integration",
     period: "Aug 2025 — Present",
     domain: "Robotics · Computer Vision",
     sections: [

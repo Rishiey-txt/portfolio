@@ -23,7 +23,7 @@ export const profile = {
       "I spend most of my time in Python, C++, Node.js and FastAPI. I genuinely enjoy the gritty parts of engineering — optimising a lane-tracking system to run under 8 milliseconds, or debugging coordinate drift in a navigation stack. Ultimately I just like designing solid systems and tackling interesting technical problems.",
     ],
     facts: [
-      { label: "Currently", value: "Software Subsystem Member, Ad Astra Rover Team" },
+      { label: "Currently", value: "Software Subsystem Lead, Ad Astra Rover Team" },
       { label: "Studying", value: "Integrated M.Tech CSE, Sri Sairam Engineering College" },
       { label: "Based in", value: "Chennai, India" },
       { label: "Focus", value: "Computer vision · Robotics · AI/ML" },
