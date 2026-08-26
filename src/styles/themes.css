@@ -12,8 +12,8 @@
   --border: oklch(0.895 0.008 85);
   --border-strong: oklch(0.800 0.010 85);
   --border-input: oklch(0.658 0.010 60);
-  --accent: oklch(0.674 0.170 45);        /* fills & graphics only — 3.03:1 */
-  --accent-text: oklch(0.572 0.160 42);   /* accent AS TEXT — 4.55:1 */
+  --accent: oklch(0.674 0.170 45);        /* fills & graphics only, 3.03:1 */
+  --accent-text: oklch(0.572 0.160 42);   /* accent AS TEXT, 4.55:1 */
   --accent-hover: oklch(0.574 0.175 45);
   --accent-fg: oklch(0.220 0.010 60);
   --grid: oklch(0.800 0.010 85 / 0.30);
@@ -33,7 +33,7 @@
   --border: oklch(0.300 0.010 60);
   --border-strong: oklch(0.380 0.012 60);
   --border-input: oklch(0.480 0.012 60);
-  --accent: oklch(0.750 0.150 50);        /* 8.28:1 — safe as text and fill */
+  --accent: oklch(0.750 0.150 50);        /* 8.28:1, safe as text and fill */
   --accent-text: oklch(0.750 0.150 50);
   --accent-hover: oklch(0.800 0.140 50);
   --accent-fg: oklch(0.165 0.008 60);

@@ -12,7 +12,7 @@ import { DUR } from "@/lib/motion";
  * This lives in the root layout, so it does NOT remount on client-side
  * navigation. Without re-running on `pathname`, the observers stay bound to the
  * previous route's DOM and every `.rv` element on the new page is left stuck at
- * opacity 0 — which is exactly what happened returning from a case study.
+ * opacity 0, which is exactly what happened returning from a case study.
  */
 export function Effects() {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export function Effects() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: Array<() => void> = [];
 
-    // Scroll reveals — fire once, never re-animate on scroll-up.
+    // Scroll reveals: fire once, never re-animate on scroll-up.
     const reveals = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
     const revealObserver = new IntersectionObserver(
       (entries) => {

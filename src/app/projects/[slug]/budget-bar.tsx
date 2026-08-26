@@ -17,7 +17,7 @@ export function BudgetBar({ budget }: { budget: Budget }) {
       <div className="axis mono">
         <span>0 {budget.unit}</span>
         <span>
-          {budget.budget} {budget.unit} — budget
+          {budget.budget} {budget.unit} budget
         </span>
       </div>
       <div className="legend mono">

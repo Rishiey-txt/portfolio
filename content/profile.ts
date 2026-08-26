@@ -11,16 +11,16 @@ export const profile = {
   specialties: ["Computer Vision", "Robotics", "AI/ML", "Backend"],
   tagline:
     "CS undergraduate building real-time computer-vision and robotics pipelines, " +
-    "AI systems, and the REST APIs behind them — in Python, C++ and JavaScript.",
+    "AI systems, and the REST APIs behind them, using Python, C++ and JavaScript.",
   location: "Chennai, India",
   email: "maharishi.off@gmail.com",
   resumeUrl: "/resume/Maharishi_M_SDE1_Resume.pdf",
   avatarUrl: "/images/avatar.jpg",
   about: {
-    lead: "Hi, I'm Maharishi — a Computer Science student who loves building software that interacts with the real world.",
+    lead: "Hi, I'm Maharishi, a Computer Science student who loves building software that interacts with the real world.",
     body: [
       "My work sits at the intersection of backend engineering, AI, and robotics. Whether I'm writing a computer-vision pipeline for an autonomous rover, building a privacy-first AI voice companion, or designing scalable REST APIs, I enjoy turning complex problems into working solutions.",
-      "I spend most of my time in Python, C++, Node.js and FastAPI. I genuinely enjoy the gritty parts of engineering — optimising a lane-tracking system to run under 8 milliseconds, or debugging coordinate drift in a navigation stack. Ultimately I just like designing solid systems and tackling interesting technical problems.",
+      "I spend most of my time in Python, C++, Node.js and FastAPI. I genuinely enjoy the gritty parts of engineering, like optimizing a lane-tracking system to run under 8 milliseconds, or debugging coordinate drift in a navigation stack. Ultimately I just like designing solid systems and tackling interesting technical problems.",
     ],
     facts: [
       { label: "Currently", value: "Software Subsystem Lead, Ad Astra Rover Team" },

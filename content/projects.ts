@@ -2,7 +2,7 @@ export interface Metric {
   value: string;
   unit: string;
   label: string;
-  /** Provenance is required — P2: no number without stated context. */
+  /** Provenance is required. P2: no number without stated context. */
   context: string;
 }
 
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     stack: ["Python", "OpenCV", "NumPy", "PySerial", "Pure Pursuit"],
     repo: "https://github.com/Rishiey-txt/Advanced-lane-follower",
     featured: true,
-    role: "Solo — perception, control, embedded integration",
-    period: "Aug — Dec 2025",
+    role: "Solo: perception, control, embedded integration",
+    period: "Aug – Dec 2025",
     domain: "Robotics · Computer Vision",
     metrics: [
       { value: "97.9", unit: "%", label: "Detection accuracy", context: "1,900-frame benchmark" },
@@ -72,7 +72,7 @@ export const projects: Project[] = [
         index: "01",
         title: "Problem",
         body: [
-          "An Ackermann-steered vehicle had to hold a lane from a single forward camera, with steering commands issued over a serial link to the microcontroller — no LiDAR, no GPS, no prior map.",
+          "An Ackermann-steered vehicle had to hold a lane from a single forward camera, with steering commands issued over a serial link to the microcontroller. No LiDAR, no GPS, no prior map.",
         ],
         todo: "What was the vehicle for, and what failed before this system existed? One paragraph on why lane-holding was the bottleneck.",
       },
@@ -82,7 +82,7 @@ export const projects: Project[] = [
         title: "Constraints",
         bullets: [
           { term: "50 ms per frame", text: "the control loop runs at 20 Hz, and a late frame is a missed actuation, not a slow one." },
-          { term: "One camera", text: "no depth, no redundancy — every geometric estimate comes from a single monocular view." },
+          { term: "One camera", text: "no depth, no redundancy, so every geometric estimate comes from a single monocular view." },
           { term: "Serial actuation", text: "steering goes out over PySerial, so loop timing is bounded by the link, not just by vision." },
           { term: "Commodity compute", text: "no GPU inference budget, so the pipeline is classical CV by necessity rather than preference." },
         ],
@@ -92,13 +92,13 @@ export const projects: Project[] = [
         id: "architecture",
         index: "03",
         title: "Architecture",
-        todo: "Replace the stage sketch with the real pipeline — ideally a Mermaid diagram rendered to static SVG. Name each stage as it exists in your code.",
+        todo: "Replace the stage sketch with the real pipeline, ideally a Mermaid diagram rendered to static SVG. Name each stage as it exists in your code.",
       },
       {
         id: "decisions",
         index: "04",
         title: "Key Decisions",
-        todo: "Two or three decisions, each naming the alternative you rejected — e.g. pure pursuit over Stanley control, and why. This section is what separates a writeup from a README.",
+        todo: "Two or three decisions, each naming the alternative you rejected, e.g. pure pursuit over Stanley control, and why. This section is what separates a writeup from a README.",
       },
       {
         id: "outcome",
@@ -110,7 +110,7 @@ export const projects: Project[] = [
         id: "improve",
         index: "06",
         title: "What I'd Improve Next",
-        todo: "The highest-value section on the page. What breaks first — night, rain, sharp curvature, occlusion? Name the failure mode you already know about.",
+        todo: "The highest-value section on the page. What breaks first: night, rain, sharp curvature, occlusion? Name the failure mode you already know about.",
       },
     ],
   },
@@ -121,8 +121,8 @@ export const projects: Project[] = [
     summary: "YOLO detection wired into the ROS 2 Humble nav stack for the Ad Astra Rover Team.",
     stack: ["ROS 2 Humble", "Python", "YOLO", "OpenCV", "Label Studio", "Google Colab"],
     repo: "https://github.com/Rishiey-txt/rover_vision",
-    role: "Software Subsystem Lead — perception and integration",
-    period: "Aug 2025 — Present",
+    role: "Software Subsystem Lead: perception and integration",
+    period: "Aug 2025 – Present",
     domain: "Robotics · Computer Vision",
     sections: [
       {
@@ -132,7 +132,7 @@ export const projects: Project[] = [
         body: [
           "An autonomous rover needed to detect and track objects reliably enough for the ROS 2 navigation stack to act on, using a camera and a 3D depth sensor that did not agree with each other about where anything was.",
         ],
-        todo: "What was the rover being built for — a competition, a field task? State what the perception stack had to deliver for the mission to succeed.",
+        todo: "What was the rover being built for: a competition, a field task? State what the perception stack had to deliver for the mission to succeed.",
       },
       {
         id: "constraints",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
           { term: "ROS 2 Humble contract", text: "output had to fit the existing nav stack's topics and message types rather than define its own." },
           { term: "Hand-labelled data", text: "the training set was annotated in Label Studio and trained in Colab, so dataset size was bounded by available labelling time." },
         ],
-        todo: "Add the hardware — which camera, which depth sensor, what compute is on the rover — and the real-time rate the nav stack expected.",
+        todo: "Add the hardware (which camera, which depth sensor, what compute is on the rover) and the real-time rate the nav stack expected.",
       },
       {
         id: "architecture",
@@ -152,7 +152,7 @@ export const projects: Project[] = [
         body: [
           "ArUco markers provide a shared reference both sensors can see, letting the camera and depth streams be resolved into one coordinate frame before detections are published to the nav stack.",
         ],
-        todo: "Draw the ROS 2 node graph — nodes, topics and message types. This is the diagram an interviewer will ask you to walk through.",
+        todo: "Draw the ROS 2 node graph: nodes, topics and message types. This is the diagram an interviewer will ask you to walk through.",
       },
       {
         id: "decisions",
@@ -167,13 +167,13 @@ export const projects: Project[] = [
         body: [
           "Multi-sensor sync via ArUco markers and 3D depth eliminated the coordinate frame drift, and the detector was integrated with the ROS 2 Humble navigation stack.",
         ],
-        todo: "This is the one section holding the project back — it currently has no numbers. Detection mAP, tracking rate in Hz, drift before and after in centimetres: any one measured figure here would put this project on the same footing as the lane follower.",
+        todo: "This is the one section holding the project back, because it currently has no numbers. Detection mAP, tracking rate in Hz, drift before and after in centimetres: any one measured figure here would put this project on the same footing as the lane follower.",
       },
       {
         id: "improve",
         index: "06",
         title: "What I'd Improve Next",
-        todo: "What breaks first — lighting, distance, motion blur, marker occlusion? Naming a known limitation reads as engineering judgement, not weakness.",
+        todo: "What breaks first: lighting, distance, motion blur, marker occlusion? Naming a known limitation reads as engineering judgement, not weakness.",
       },
     ],
   },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     summary: "Base64 audio → STT/NLP → SOP evaluation, sentiment scoring and vector-indexed semantic search.",
     stack: ["Python", "NLP", "LLMs", "Vector Databases", "REST APIs"],
     repo: "https://github.com/Rishiey-txt/call-center-api",
-    role: "Solo — API design, NLP pipeline, retrieval",
+    role: "Solo: API design, NLP pipeline, retrieval",
     domain: "Backend · AI",
     sections: [
       {
@@ -214,7 +214,7 @@ export const projects: Project[] = [
         body: [
           "Base64 audio is decoded and passed through speech-to-text, then an NLP and LLM layer evaluates the transcript against SOP rules, scores sentiment, and classifies mixed-language segments. Transcripts are embedded into a vector index so past calls can be searched semantically.",
         ],
-        todo: "Name the actual components — which STT model, which LLM, which vector database — and show the request path as a diagram.",
+        todo: "Name the actual components (which STT model, which LLM, which vector database) and show the request path as a diagram.",
       },
       {
         id: "decisions",
@@ -226,7 +226,7 @@ export const projects: Project[] = [
         id: "outcome",
         index: "05",
         title: "Measured Outcome",
-        todo: "No measured figures exist for this project yet. Even one — SOP classification accuracy on a labelled sample, or median end-to-end latency per call — would change how this page reads.",
+        todo: "No measured figures exist for this project yet. Even one, such as SOP classification accuracy on a labelled sample or median end-to-end latency per call, would change how this page reads.",
       },
       {
         id: "improve",
@@ -238,12 +238,12 @@ export const projects: Project[] = [
   },
   {
     slug: "aura-voice-companion",
-    title: "AURA — Local Voice Companion",
+    title: "AURA: Local Voice Companion",
     tagline: "Offline, privacy-first AI voice assistant",
     summary: "Offline, privacy-first assistant running entirely on Apple Silicon.",
     stack: ["FastAPI", "Next.js", "Ollama", "Kokoro-82M", "Apple Silicon"],
     repo: "https://github.com/Rishiey-txt/AI-voice-companion",
-    role: "Solo — backend, model integration, interface",
+    role: "Solo: backend, model integration, interface",
     domain: "AI · Backend",
     metrics: [
       { value: "90", unit: "%", label: "Less external transmission", context: "against a cloud-assistant baseline" },
@@ -257,7 +257,7 @@ export const projects: Project[] = [
         body: [
           "Mainstream voice assistants send everything you say to someone else's servers. AURA answers the same kinds of questions with the language model and the speech synthesis both running on the user's own machine.",
         ],
-        todo: "What made you build this — a specific privacy concern, or curiosity about what local models could do? The honest answer is more interesting than the generic one.",
+        todo: "What made you build this: a specific privacy concern, or curiosity about what local models could do? The honest answer is more interesting than the generic one.",
       },
       {
         id: "constraints",
@@ -275,7 +275,7 @@ export const projects: Project[] = [
         index: "03",
         title: "Architecture",
         body: [
-          "A Next.js interface talks to a FastAPI service that runs the language model through Ollama and synthesises speech with Kokoro-82M — the full loop from speech in to speech out stays on the machine.",
+          "A Next.js interface talks to a FastAPI service that runs the language model through Ollama and synthesizes speech with Kokoro-82M. The full loop from speech in to speech out stays on the machine.",
         ],
         todo: "Show the request path including where streaming starts, and say how speech-to-text is handled on the way in.",
       },
@@ -292,7 +292,7 @@ export const projects: Project[] = [
         body: [
           "External data transmission dropped by 90% against a cloud-assistant baseline, with local text-to-speech responding in under a second.",
         ],
-        todo: "State how the 90% was measured — traffic captured over a fixed set of interactions, compared against which assistant? A measured number needs its method to survive scrutiny.",
+        todo: "State how the 90% was measured: traffic captured over a fixed set of interactions, compared against which assistant? A measured number needs its method to survive scrutiny.",
       },
       {
         id: "improve",

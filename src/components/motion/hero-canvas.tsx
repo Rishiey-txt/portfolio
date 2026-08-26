@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * The pure-pursuit controller from the Advanced Lane Follower, tracing its own
  * lookahead across the hero. Same algorithm as the featured project, which is
- * the point — this is the one flourish that is specific to this site's owner.
+ * the point: this is the one flourish that is specific to this site's owner.
  */
 export function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);

@@ -9,7 +9,7 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
-    when: "Aug 2025 — Present",
+    when: "Aug 2025 – Present",
     role: "Software Subsystem Lead",
     org: "Ad Astra Rover Team · Sri Sairam Techno Incubation Center",
     orgLogo: "/images/adastra-logo.png",
@@ -26,7 +26,7 @@ export const timeline: TimelineEntry[] = [
     org: "National-Level Competitive Programming Contest",
   },
   {
-    when: "2024 — May 2029 (expected)",
+    when: "2024 – May 2029 (expected)",
     role: "Integrated M.Tech, Computer Science & Engineering",
     org: "Sri Sairam Engineering College, Chennai",
   },

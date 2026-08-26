@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                   <ul className="con">
                     {section.bullets.map((b) => (
                       <li key={b.text}>
-                        {b.term ? <b>{b.term}</b> : null} — {b.text}
+                        {b.term ? <b>{b.term}</b> : null}: {b.text}
                       </li>
                     ))}
                   </ul>

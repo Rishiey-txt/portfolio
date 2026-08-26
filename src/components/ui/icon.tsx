@@ -1,6 +1,6 @@
 import { resolveIcon } from "@/lib/icons";
 
-/** Renders a brand or generic glyph inline. Server component — zero client JS. */
+/** Renders a brand or generic glyph inline. Server component, zero client JS. */
 export function Icon({
   icon,
   className = "glyph",
